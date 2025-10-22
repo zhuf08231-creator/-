@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="陈嘉辉的个人主页，展示技能、作品与联系方式。">
+<title>Personal Homepage | 陈嘉辉</title>
+<style>
+:root {
+    --color-background:#f1f4f9;
+    --color-surface:#ffffff;
+    --color-primary:#2f58cd;
+    --color-primary-soft:rgba(47,88,205,0.12);
+    --color-secondary:#6c7a92;
+    --color-heading:#14213d;
+    --color-text:#2d3a4d;
+    --color-border:rgba(20,33,61,0.1);
+    --color-shadow:rgba(20,33,61,0.08);
+    --color-accent:#fcbf49;
+    --font-sans:"Inter","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    --max-width:1080px;
+    --radius-lg:26px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --transition:220ms cubic-bezier(0.4,0,0.2,1);
+}
+* {margin:0;padding:0;box-sizing:border-box;}
+html {scroll-behavior:smooth;background:var(--color-background);}
+body {font-family:var(--font-sans);background:var(--color-background);color:var(--color-text);line-height:1.6;font-size:16px;min-height:100vh;position:relative;}
+body::before {content:"";position:fixed;inset:0;background:radial-gradient(circle at 10% 10%,rgba(47,88,205,0.18)0%,rgba(47,88,205,0)55%),radial-gradient(circle at 90% 5%,rgba(252,191,73,0.22)0%,rgba(252,191,73,0)60%),radial-gradient(circle at 50% 80%,rgba(47,88,205,0.16)0%,rgba(47,88,205,0)70%);z-index:-2;}
+body::after {content:"";position:fixed;inset:0;background:linear-gradient(160deg,rgba(255,255,255,0.8)0%,rgba(255,255,255,0.55)35%,rgba(241,244,249,0.65)100%);z-index:-1;backdrop-filter:blur(8px);}
+a {color:inherit;text-decoration:none;}
+img {display:block;max-width:100%;}
+section {width:100%;padding:120px 0;}
+.page-frame {max-width:calc(var(--max-width)+48px);margin:0 auto;padding:0 24px;}
+.section-title {font-size:36px;font-weight:700;color:var(--color-heading);letter-spacing:-0.02em;margin-bottom:18px;}
+.section-subtitle {max-width:540px;color:var(--color-secondary);font-size:18px;margin-bottom:56px;}
+.site-header {position:sticky;top:0;z-index:30;background:rgba(255,255,255,0.8);backdrop-filter:blur(12px);border-bottom:1px solid rgba(20,33,61,0.05);}
+.site-header-inner {max-width:var(--max-width);margin:0 auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;}
+.brand {display:flex;align-items:center;gap:12px;font-weight:600;color:var(--color-heading);font-size:18px;letter-spacing:0.02em;}
+.brand-mark {width:38px;height:38px;border-radius:14px;background:linear-gradient(145deg,rgba(47,88,205,0.28)0%,rgba(47,88,205,0.16)100%);display:grid;place-items:center;font-weight:700;color:var(--color-primary);}
+.nav-links {list-style:none;display:flex;align-items:center;gap:32px;font-size:15px;color:var(--color-secondary);transition:color var(--transition);}
+.nav-links a {position:relative;padding-bottom:6px;display:inline-flex;align-items:center;gap:6px;}
+.nav-links a::after {content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--color-primary);border-radius:999px;transform:scaleX(0);transform-origin:right;transition:transform var(--transition);}
+.nav-links a:hover::after,.nav-links a:focus-visible::after {transform:scaleX(1);transform-origin:left;}
+.theme-toggle {border:none;background:rgba(47,88,205,0.12);color:var(--color-primary);padding:10px 18px;border-radius:999px;font-weight:600;letter-spacing:0.04em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background var(--transition),transform var(--transition);}
+.theme-toggle:hover {background:rgba(47,88,205,0.18);transform:translateY(-1px);}
+.menu-toggle {display:none;width:42px;height:42px;border-radius:14px;border:1px solid rgba(47,88,205,0.2);background:rgba(255,255,255,0.85);align-items:center;justify-content:center;cursor:pointer;transition:background var(--transition);}
+.menu-toggle span {width:20px;height:2px;background:var(--color-heading);position:relative;transition:transform var(--transition),opacity var(--transition);}
+.menu-toggle span::before,.menu-toggle span::after {content:"";position:absolute;width:20px;height:2px;background:var(--color-heading);left:0;transition:transform var(--transition);}
+.menu-toggle span::before {top:-6px;}
+.menu-toggle span::after {bottom:-6px;}
+.menu-toggle.active span {background:transparent;}
+.menu-toggle.active span::before {transform:translateY(6px) rotate(45deg);}
+.menu-toggle.active span::after {transform:translateY(-6px) rotate(-45deg);}
+#hero {padding-top:160px;position:relative;}
+.hero-layout {max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:center;}
+.hero-intro {display:flex;flex-direction:column;gap:32px;}
+.hero-badge {display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--color-primary);background:rgba(47,88,205,0.12);border-radius:999px;padding:10px 18px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;}
+.hero-title {font-size:clamp(44px,5vw,64px);line-height:1.05;color:var(--color-heading);font-weight:700;letter-spacing:-0.03em;}
+.hero-description {font-size:20px;color:var(--color-secondary);max-width:520px;}
+.hero-actions {display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.btn-primary {padding:14px 28px;border-radius:999px;background:linear-gradient(135deg,var(--color-primary)0%,rgba(47,88,205,0.92)100%);color:#fff;font-weight:600;letter-spacing:0.02em;border:none;cursor:pointer;box-shadow:0 16px 34px rgba(47,88,205,0.22);transition:transform var(--transition),box-shadow var(--transition);}
+.btn-primary:hover {transform:translateY(-2px);box-shadow:0 22px 40px rgba(47,88,205,0.2);}
+.btn-secondary {padding:14px 24px;border-radius:999px;background:rgba(47,88,205,0.12);color:var(--color-primary);font-weight:600;letter-spacing:0.02em;border:none;cursor:pointer;transition:background var(--transition),transform var(--transition);}
+.btn-secondary:hover {background:rgba(47,88,205,0.2);transform:translateY(-1px);}
+.hero-visual {position:relative;background:rgba(255,255,255,0.92);border-radius:var(--radius-lg);padding:44px;box-shadow:0 26px 60px rgba(20,33,61,0.14);isolation:isolate;overflow:hidden;}
+.hero-visual::before {content:"";position:absolute;inset:16px;border-radius:calc(var(--radius-lg)-12px);background:linear-gradient(145deg,rgba(47,88,205,0.12)0%,rgba(47,88,205,0)70%);z-index:-1;}
+.profile-card {display:grid;gap:26px;}
+.profile-header {display:flex;align-items:center;gap:22px;}
+.profile-avatar {width:92px;height:92px;border-radius:28px;background:linear-gradient(160deg,rgba(47,88,205,0.28)0%,rgba(47,88,205,0.14)100%);display:grid;place-items:center;font-size:28px;font-weight:700;color:var(--color-primary);}
+.profile-text {display:grid;gap:8px;}
+.profile-name {font-size:24px;font-weight:700;color:var(--color-heading);}
+.profile-role {color:var(--color-secondary);letter-spacing:0.06em;text-transform:uppercase;font-size:14px;}
+.profile-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.stat-card {background:rgba(47,88,205,0.1);border-radius:var(--radius-md);padding:16px;text-align:center;display:grid;gap:6px;}
+.stat-value {font-size:22px;font-weight:700;color:var(--color-primary);}
+.stat-label {font-size:13px;color:var(--color-secondary);letter-spacing:0.08em;text-transform:uppercase;}
+.profile-highlights {display:grid;gap:14px;}
+.highlight-item {display:flex;align-items:center;gap:12px;color:var(--color-secondary);font-size:15px;}
+.highlight-dot {width:10px;height:10px;border-radius:50%;background:var(--color-primary);opacity:0.72;}
+#about {background:transparent;}
+.about-layout {max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;align-items:center;}
+.about-card {background:rgba(255,255,255,0.92);border-radius:var(--radius-lg);padding:44px;border:1px solid var(--color-border);box-shadow:0 22px 48px var(--color-shadow);display:grid;gap:18px;}
+.about-card p {color:var(--color-secondary);}
+.about-signature {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;}
+.signature-name {font-size:20px;font-weight:600;color:var(--color-heading);}
+.signature-role {color:var(--color-secondary);letter-spacing:0.04em;}
+.experience-column {display:grid;gap:24px;}
+.timeline-card {background:rgba(255,255,255,0.9);border-radius:var(--radius-md);padding:26px;border:1px solid rgba(47,88,205,0.12);position:relative;overflow:hidden;transition:transform var(--transition),box-shadow var(--transition);}
+.timeline-card::before {content:"";position:absolute;inset:0;background:linear-gradient(140deg,rgba(47,88,205,0.16)0%,rgba(47,88,205,0)65%);opacity:0;transition:opacity var(--transition);}
+.timeline-card:hover {transform:translateY(-6px);box-shadow:0 26px 42px rgba(20,33,61,0.14);}
+.timeline-card:hover::before {opacity:1;}
+.timeline-header {display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:12px;position:relative;z-index:1;}
+.timeline-role {font-size:18px;font-weight:600;color:var(--color-heading);}
+.timeline-date {font-size:13px;color:var(--color-primary);letter-spacing:0.08em;text-transform:uppercase;}
+.timeline-description {color:var(--color-secondary);font-size:15px;position:relative;z-index:1;}
+.subtle-divider {height:1px;background:rgba(20,33,61,0.08);margin:32px 0;}
+.insight-list {display:grid;gap:18px;}
+.insight-item {display:flex;align-items:flex-start;gap:18px;color:var(--color-secondary);font-size:15px;}
+.insight-index {width:34px;height:34px;border-radius:12px;background:rgba(47,88,205,0.16);display:grid;place-items:center;font-weight:600;color:var(--color-primary);}
+#skills {background:transparent;}
+.skills-grid {max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;}
+.skill-card {background:rgba(255,255,255,0.94);border-radius:var(--radius-lg);padding:32px;border:1px solid rgba(47,88,205,0.12);display:grid;gap:16px;transition:transform var(--transition),box-shadow var(--transition);}
+.skill-card:hover {transform:translateY(-4px);box-shadow:0 22px 40px rgba(20,33,61,0.12);}
+.skill-icon {width:52px;height:52px;border-radius:16px;background:rgba(47,88,205,0.18);display:grid;place-items:center;font-weight:600;color:var(--color-primary);}
+.skill-title {font-size:20px;font-weight:600;color:var(--color-heading);}
+.skill-description {color:var(--color-secondary);font-size:15px;}
+.skill-tags {display:flex;flex-wrap:wrap;gap:8px;}
+.skill-tag {font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(47,88,205,0.12);color:var(--color-primary);letter-spacing:0.04em;}
+#projects {background:transparent;}
+.projects-grid {max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;}
+.project-card {background:rgba(255,255,255,0.94);border-radius:var(--radius-lg);padding:36px;border:1px solid var(--color-border);display:grid;gap:18px;box-shadow:0 20px 44px rgba(20,33,61,0.1);position:relative;overflow:hidden;transition:transform var(--transition),box-shadow var(--transition);}
+.project-card::after {content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(47,88,205,0.12)0%,rgba(47,88,205,0)65%);opacity:0;transition:opacity var(--transition);}
+.project-card:hover {transform:translateY(-6px);box-shadow:0 28px 52px rgba(20,33,61,0.14);}
+.project-card:hover::after {opacity:1;}
+.project-header {display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1;}
+.project-title {font-size:22px;font-weight:600;color:var(--color-heading);}
+.project-tag {font-size:12px;color:var(--color-primary);letter-spacing:0.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(47,88,205,0.16);}
+.project-description {color:var(--color-secondary);font-size:15px;position:relative;z-index:1;}
+.project-meta {display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--color-secondary);letter-spacing:0.04em;position:relative;z-index:1;}
+.project-link {display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--color-primary);position:relative;z-index:1;transition:transform var(--transition);}
+.project-link svg {width:18px;height:18px;}
+.project-link:hover {transform:translateX(4px);}
+.honors-grid {margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+.honor-card {background:rgba(255,255,255,0.92);border-radius:var(--radius-md);padding:24px;border:1px solid rgba(47,88,205,0.1);display:grid;gap:10px;}
+.honor-title {font-weight:600;color:var(--color-heading);}
+.honor-meta {font-size:13px;letter-spacing:0.06em;color:var(--color-primary);text-transform:uppercase;}
+.honor-description {color:var(--color-secondary);font-size:14px;}
+#testimonials {background:transparent;}
+.testimonial-wrap {max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;}
+.testimonial-card {background:rgba(255,255,255,0.94);border-radius:var(--radius-lg);padding:32px;border:1px solid rgba(47,88,205,0.12);box-shadow:0 22px 44px rgba(20,33,61,0.1);display:grid;gap:22px;}
+.testimonial-text {color:var(--color-secondary);font-size:16px;}
+.testimonial-author {display:flex;align-items:center;gap:16px;}
+.testimonial-avatar {width:48px;height:48px;border-radius:16px;background:rgba(47,88,205,0.18);display:grid;place-items:center;font-weight:600;color:var(--color-primary);}
+.testimonial-info {display:grid;gap:4px;}
+.testimonial-name {font-weight:600;color:var(--color-heading);}
+.testimonial-role {font-size:14px;color:var(--color-secondary);}
+#contact {background:transparent;}
+.contact-wrapper {max-width:var(--max-width);margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px;align-items:center;}
+.contact-info {display:grid;gap:24px;}
+.info-card {background:rgba(255,255,255,0.92);border-radius:var(--radius-lg);padding:28px;border:1px solid rgba(47,88,205,0.12);display:grid;gap:12px;}
+.info-title {font-weight:600;color:var(--color-heading);letter-spacing:0.04em;text-transform:uppercase;font-size:14px;}
+.info-text {color:var(--color-secondary);font-size:15px;}
+.contact-form {background:rgba(255,255,255,0.95);border-radius:var(--radius-lg);padding:40px;border:1px solid rgba(47,88,205,0.1);box-shadow:0 26px 52px rgba(20,33,61,0.12);display:grid;gap:20px;}
+.form-field {display:grid;gap:10px;}
+.form-field label {font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-secondary);}
+.form-field input,.form-field textarea {padding:14px 16px;border-radius:var(--radius-md);border:1px solid rgba(47,88,205,0.2);background:rgba(255,255,255,0.85);font-size:15px;color:var(--color-text);transition:border var(--transition),box-shadow var(--transition);}
+.form-field textarea {min-height:140px;resize:vertical;}
+.form-field input:focus,.form-field textarea:focus {outline:none;border-color:var(--color-primary);box-shadow:0 0 0 4px rgba(47,88,205,0.15);}
+.footer {background:rgba(20,33,61,0.92);color:rgba(255,255,255,0.82);padding:64px 0 42px;}
+.footer-inner {max-width:var(--max-width);margin:0 auto;padding:0 24px;display:grid;gap:44px;}
+.footer-top {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+.footer-title {font-size:28px;font-weight:600;letter-spacing:-0.01em;}
+.footer-links {display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.footer-link {color:rgba(255,255,255,0.76);font-size:15px;transition:color var(--transition);}
+.footer-link:hover {color:#fff;}
+.footer-bottom {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:rgba(255,255,255,0.6);}
+.fade-element {opacity:0;transform:translateY(26px);transition:opacity 620ms ease,transform 620ms ease;}
+.fade-element.is-visible {opacity:1;transform:translateY(0);}
+@media (max-width:1100px) {
+    .hero-layout,.about-layout,.contact-wrapper {grid-template-columns:1fr;gap:52px;}
+    .skills-grid,.projects-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .honors-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .testimonial-wrap {grid-template-columns:1fr;}
+}
+@media (max-width:768px) {
+    section {padding:96px 0;}
+    .site-header-inner {padding:16px 20px;}
+    .nav-links {position:fixed;inset:76px 24px auto;flex-direction:column;align-items:flex-start;background:rgba(255,255,255,0.96);border-radius:var(--radius-lg);box-shadow:0 26px 64px rgba(20,33,61,0.2);padding:28px;gap:18px;transform:translateY(-24px);opacity:0;pointer-events:none;transition:opacity var(--transition),transform var(--transition);}
+    .nav-links.is-open {opacity:1;transform:translateY(0);pointer-events:auto;}
+    .menu-toggle {display:inline-flex;}
+    .theme-toggle {display:none;}
+    .skills-grid,.projects-grid {grid-template-columns:1fr;}
+    .profile-stats {grid-template-columns:repeat(3,minmax(0,1fr));}
+    .honors-grid {grid-template-columns:1fr;}
+}
+@media (max-width:540px) {
+    body {font-size:15px;}
+    .site-header-inner {padding:14px 16px;}
+    .hero-title {font-size:clamp(36px,9vw,44px);}
+    .hero-visual {padding:32px;}
+    .profile-stats {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .contact-form {padding:28px;}
+    .footer {padding:52px 0 34px;}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="brand" href="#hero"><span class="brand-mark">C</span><span>Chen Jiahui</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#projects">项目</a></li>
+                <li><a href="#testimonials">推荐</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="切换界面风格">Present Mode</button>
+        <button class="menu-toggle" type="button" aria-label="打开菜单"><span></span></button>
+    </div>
+</header>
+<main>
+    <section id="hero">
+        <div class="page-frame">
+            <div class="hero-layout">
+                <div class="hero-intro fade-element">
+                    <span class="hero-badge">Strategy Meets Design</span>
+                    <h1 class="hero-title">陈嘉辉 · 数字产品设计师与前端创作者</h1>
+                    <p class="hero-description">专注于以用户为中心的数字体验，融合商业洞察与审美品味，打造具备长期生命力的产品。十年跨界经验帮助我在复杂问题中找到优雅的解决方案。</p>
+                    <div class="hero-actions">
+                        <a class="btn-primary" href="#projects">浏览作品集</a>
+                        <a class="btn-secondary" href="#contact">预订咨询</a>
+                    </div>
+                </div>
+                <div class="hero-visual fade-element">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar">CJ</div>
+                            <div class="profile-text">
+                                <div class="profile-name">Chen Jiahui</div>
+                                <div class="profile-role">Product Designer &amp; Frontend Engineer</div>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-card"><div class="stat-value">10+</div><div class="stat-label">Years</div></div>
+                            <div class="stat-card"><div class="stat-value">28</div><div class="stat-label">Brands</div></div>
+                            <div class="stat-card"><div class="stat-value">118</div><div class="stat-label">Projects</div></div>
+                        </div>
+                        <div class="profile-highlights">
+                            <div class="highlight-item"><span class="highlight-dot"></span><span>多行业信息架构经验，擅长复杂系统梳理</span></div>
+                            <div class="highlight-item"><span class="highlight-dot"></span><span>兼具视觉策略与前端实现能力，端到端交付</span></div>
+                            <div class="highlight-item"><span class="highlight-dot"></span><span>长期服务 B 端团队，熟悉协同流程与增长指标</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about">
+        <div class="page-frame">
+            <div class="about-layout">
+                <div class="about-card fade-element">
+                    <h2 class="section-title">关于我</h2>
+                    <p>我是陈嘉辉，一名将设计策略与技术实现紧密结合的数字产品创作者。我的职业旅程始于视觉设计，随后深入用户体验研究、服务设计和前端工程，带我走过互联网金融、企业服务、创新咨询等多元行业。</p>
+                    <p>我相信优秀的产品来自对人性的洞察与对细节的坚持。无论是梳理复杂的业务逻辑、打造具有延展性的组件体系，还是实现高度还原的前端界面，我都在每一个环节坚持专业标准。</p>
+                    <p>近几年，我将大部分时间投入到帮助科技企业构建面向未来的产品体验。从 0 到 1 的探索、迭代期的增长、成熟期的品牌升级，我都拥有实战案例与可验证的方法论。</p>
+                    <div class="about-signature">
+                        <div>
+                            <div class="signature-name">陈嘉辉</div>
+                            <div class="signature-role">Product Designer · Frontend Engineer</div>
+                        </div>
+                        <a class="project-link" href="#contact">预约咨询
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 5l7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="experience-column fade-element">
+                    <div class="timeline-card">
+                        <div class="timeline-header"><span class="timeline-role">首席体验官 · 北辰咨询</span><span class="timeline-date">2021 - 至今</span></div>
+                        <p class="timeline-description">为中大型企业提供体验战略规划，主导数据治理平台与混合办公系统的端到端体验设计，实现产品上线后 32% 的激活率提升。</p>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header"><span class="timeline-role">设计技术负责人 · 零维金融</span><span class="timeline-date">2017 - 2021</span></div>
+                        <p class="timeline-description">构建统一的设计系统与组件库，将设计交付时间缩短 40%，领导跨职能团队完成数字化客服中心迭代。</p>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header"><span class="timeline-role">自由设计师 &amp; 工程师</span><span class="timeline-date">2014 - 2017</span></div>
+                        <p class="timeline-description">支持初创公司完成品牌与产品验证，帮助 12 家团队在种子轮阶段完成从概念到可用产品的转化。</p>
+                    </div>
+                    <div class="subtle-divider"></div>
+                    <div class="insight-list">
+                        <div class="insight-item"><div class="insight-index">01</div><div>设计思考与工程语言之间没有壁垒。理解技术约束让策略更可落地。</div></div>
+                        <div class="insight-item"><div class="insight-index">02</div><div>每一次体验重塑都源于对真实场景的洞察。走访与倾听让我们找到真正的增长杠杆。</div></div>
+                        <div class="insight-item"><div class="insight-index">03</div><div>稳健的流程与充沛的创意并不冲突。建立清晰的协同机制，才能在快节奏下保持品质。</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="skills">
+        <div class="page-frame">
+            <div class="fade-element">
+                <h2 class="section-title">核心技能</h2>
+                <p class="section-subtitle">融合策略、设计与工程的跨学科能力，为产品团队构建可持续的体验资产。</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card fade-element">
+                    <div class="skill-icon">UX</div>
+                    <div class="skill-title">体验策略与研究</div>
+                    <p class="skill-description">以定性访谈与量化验证相结合的方式洞察用户需求，构建支持决策的体验地图与服务蓝图。</p>
+                    <div class="skill-tags"><span class="skill-tag">Journey Mapping</span><span class="skill-tag">Design Ops</span><span class="skill-tag">User Research</span></div>
+                </div>
+                <div class="skill-card fade-element">
+                    <div class="skill-icon">UI</div>
+                    <div class="skill-title">界面设计与设计系统</div>
+                    <p class="skill-description">打造具备审美辨识度与扩展性的界面语言，定义可复用的组件体系，维护多平台一致性。</p>
+                    <div class="skill-tags"><span class="skill-tag">Design System</span><span class="skill-tag">Visual Direction</span><span class="skill-tag">Prototype</span></div>
+                </div>
+                <div class="skill-card fade-element">
+                    <div class="skill-icon">FE</div>
+                    <div class="skill-title">前端工程与交互实现</div>
+                    <p class="skill-description">运用现代前端技术实现高还原界面，建立组件化开发流程，联动团队实现设计到上线的快速验证。</p>
+                    <div class="skill-tags"><span class="skill-tag">TypeScript</span><span class="skill-tag">React</span><span class="skill-tag">Motion</span></div>
+                </div>
+                <div class="skill-card fade-element">
+                    <div class="skill-icon">PR</div>
+                    <div class="skill-title">产品规划与路线</div>
+                    <p class="skill-description">从市场定位到增长策略，为产品设定清晰的节奏与指标，并通过体验迭代驱动结果达成。</p>
+                    <div class="skill-tags"><span class="skill-tag">Product Strategy</span><span class="skill-tag">Roadmap</span><span class="skill-tag">OKR</span></div>
+                </div>
+                <div class="skill-card fade-element">
+                    <div class="skill-icon">DT</div>
+                    <div class="skill-title">数据体验整合</div>
+                    <p class="skill-description">把复杂数据转化为可理解的故事，设计多维度的可视化方案，服务业务洞察与决策效率。</p>
+                    <div class="skill-tags"><span class="skill-tag">Data Viz</span><span class="skill-tag">Dashboard</span><span class="skill-tag">Insight Ops</span></div>
+                </div>
+                <div class="skill-card fade-element">
+                    <div class="skill-icon">CL</div>
+                    <div class="skill-title">团队赋能与协作</div>
+                    <p class="skill-description">搭建跨职能协同机制，培训设计团队方法论，帮助组织建立持续成长的设计力。</p>
+                    <div class="skill-tags"><span class="skill-tag">Workshop</span><span class="skill-tag">Mentoring</span><span class="skill-tag">Playbook</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="projects">
+        <div class="page-frame">
+            <div class="fade-element">
+                <h2 class="section-title">精选项目</h2>
+                <p class="section-subtitle">从战略规划到界面实现，以下案例展示我在不同阶段与行业中的实践。</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card fade-element">
+                    <div class="project-header"><div class="project-title">融合办公体验平台</div><span class="project-tag">Enterprise</span></div>
+                    <p class="project-description">为 5000 人规模的科技公司打造跨平台工作平台，聚焦多团队协作与知识沉淀。负责体验策略、设计系统搭建与前端组件实现。</p>
+                    <div class="project-meta"><span>设计系统搭建</span><span>React 组件库</span><span>上线后 DAU 提升 38%</span></div>
+                    <a class="project-link" href="#contact">了解合作详情
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+                <div class="project-card fade-element">
+                    <div class="project-header"><div class="project-title">数据驱动客户洞察中心</div><span class="project-tag">Finance</span></div>
+                    <p class="project-description">整合线下服务数据与线上行为，实现可视化的客户旅程追踪。负责信息架构、数据可视化设计与工程联动，帮助团队提升转化率 19%。</p>
+                    <div class="project-meta"><span>数据可视化</span><span>服务蓝图</span><span>指标驱动</span></div>
+                    <a class="project-link" href="#contact">预约演示
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+                <div class="project-card fade-element">
+                    <div class="project-header"><div class="project-title">新品牌 DTC 电商体验</div><span class="project-tag">Retail</span></div>
+                    <p class="project-description">协助新消费品牌定义数字体验基调，构建情感化的购物流程，实施持续的 A/B 测试策略，三个月内 GMV 提升 2.4 倍。</p>
+                    <div class="project-meta"><span>体验洞察</span><span>增长实验</span><span>跨端实现</span></div>
+                    <a class="project-link" href="#contact">探索案例
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="honors-grid">
+                <div class="honor-card fade-element">
+                    <div class="honor-title">Red Dot Concept Award</div>
+                    <div class="honor-meta">2020 · Experience Design</div>
+                    <div class="honor-description">智能办公系统体验战略获得评审团认可，突出“人性化与效率”的平衡。</div>
+                </div>
+                <div class="honor-card fade-element">
+                    <div class="honor-title">IXDA Interaction Award</div>
+                    <div class="honor-meta">2019 · Service Design</div>
+                    <div class="honor-description">医疗服务流程重塑项目，以数据驱动的服务体验获得行业赞誉。</div>
+                </div>
+                <div class="honor-card fade-element">
+                    <div class="honor-title">Forbes China 30 Under 30</div>
+                    <div class="honor-meta">2018 · Technology</div>
+                    <div class="honor-description">因在跨学科设计创新领域的持续探索入选，成为该年度最年轻的技术类获奖者之一。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="testimonials">
+        <div class="page-frame">
+            <div class="fade-element">
+                <h2 class="section-title">合作评价</h2>
+                <p class="section-subtitle">伙伴们的肯定来自一次次紧密协作与务实落地的项目历程。</p>
+            </div>
+            <div class="testimonial-wrap">
+                <div class="testimonial-card fade-element">
+                    <div class="testimonial-text">“嘉辉能够迅速看到业务的关键变量，将复杂概念转化为直观体验，帮助我们在短时间内实现内部协作效率的跨级提升。”</div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">LX</div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">刘星</div>
+                            <div class="testimonial-role">北辰咨询 CEO</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-element">
+                    <div class="testimonial-text">“他既懂策略又能落地代码，这让我们的设计迭代节奏非常顺畅。多版本测试中，他总能准确找出最具影响力的优化路径。”</div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">QY</div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">钱雅</div>
+                            <div class="testimonial-role">零维金融 产品副总裁</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact">
+        <div class="page-frame">
+            <div class="contact-wrapper">
+                <div class="contact-info fade-element">
+                    <h2 class="section-title">开始一次对话</h2>
+                    <p class="section-subtitle">欢迎与我探讨产品规划、体验升级、设计系统落地或团队培训等合作机会。</p>
+                    <div class="info-card"><div class="info-title">邮箱</div><div class="info-text">hello@chenjiahui.studio</div></div>
+                    <div class="info-card"><div class="info-title">微信</div><div class="info-text">chenjiahui_work</div></div>
+                    <div class="info-card"><div class="info-title">时间安排</div><div class="info-text">周一至周五 · 09:30 - 18:30 · 中国标准时间</div></div>
+                </div>
+                <form class="contact-form fade-element" aria-label="联系表单">
+                    <div class="form-field"><label for="name">您的姓名</label><input id="name" type="text" name="name" placeholder="请输入姓名" autocomplete="name"></div>
+                    <div class="form-field"><label for="email">联系邮箱</label><input id="email" type="email" name="email" placeholder="example@email.com" autocomplete="email"></div>
+                    <div class="form-field"><label for="topic">合作主题</label><input id="topic" type="text" name="topic" placeholder="产品设计 / 设计系统 / 培训等"></div>
+                    <div class="form-field"><label for="message">项目简介</label><textarea id="message" name="message" placeholder="请简单描述您的项目或需求"></textarea></div>
+                    <button class="btn-primary" type="submit">发送信息</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-title">期待与您一起打造面向未来的产品体验</div>
+            <div class="footer-links">
+                <a class="footer-link" href="#about">关于</a>
+                <a class="footer-link" href="#skills">技能</a>
+                <a class="footer-link" href="#projects">项目</a>
+                <a class="footer-link" href="#contact">联系</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© <span id="current-year"></span> Chen Jiahui Studio. All rights reserved.</span>
+            <span>Designed &amp; built with empathy, clarity, and code.</span>
+        </div>
+    </div>
+</footer>
+<script>
+const body=document.body;
+const themeToggle=document.querySelector('.theme-toggle');
+const menuToggle=document.querySelector('.menu-toggle');
+const navLinks=document.querySelector('.nav-links');
+const fadeElements=document.querySelectorAll('.fade-element');
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');}});},{threshold:0.18,rootMargin:'0px 0px -60px 0px'});
+fadeElements.forEach(el=>observer.observe(el));
+themeToggle.addEventListener('click',()=>{
+    body.classList.toggle('theme-alt');
+    const isAlt=body.classList.contains('theme-alt');
+    if(isAlt){
+        body.style.setProperty('--color-background','#101728');
+        body.style.setProperty('--color-surface','rgba(15,23,42,0.92)');
+        body.style.setProperty('--color-heading','#e2e8f0');
+        body.style.setProperty('--color-text','#cbd5f5');
+        body.style.setProperty('--color-secondary','#9aa5c8');
+        body.style.setProperty('--color-border','rgba(148,163,184,0.22)');
+        themeToggle.textContent='Focus Mode';
+    } else {
+        body.style.removeProperty('--color-background');
+        body.style.removeProperty('--color-surface');
+        body.style.removeProperty('--color-heading');
+        body.style.removeProperty('--color-text');
+        body.style.removeProperty('--color-secondary');
+        body.style.removeProperty('--color-border');
+        themeToggle.textContent='Present Mode';
+    }
+});
+menuToggle.addEventListener('click',()=>{
+    menuToggle.classList.toggle('active');
+    navLinks.classList.toggle('is-open');
+    const expanded=menuToggle.classList.contains('active');
+    menuToggle.setAttribute('aria-expanded',expanded);
+});
+navLinks.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click',()=>{
+        if(navLinks.classList.contains('is-open')){
+            navLinks.classList.remove('is-open');
+            menuToggle.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded','false');
+        }
+    });
+});
+document.getElementById('current-year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
